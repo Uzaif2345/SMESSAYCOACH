@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FBF8F2;
+  --foreground: #16233B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #B23A2E;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Torn-paper-esque bottom edge for hero card */
+.paper-tear-bottom {
+  position: relative;
+}
+.paper-tear-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 10px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--background) 50%) 0 0/12px 12px,
+    linear-gradient(-135deg, transparent 50%, var(--background) 50%) 0 0/12px 12px;
+  background-repeat: repeat-x;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-paper-line bg-white px-4 py-2.5 text-ink placeholder:text-ink-soft/50 focus:border-redpen outline-none transition-colors;
+  }
+}
